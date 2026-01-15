@@ -1,0 +1,38 @@
+<h2>Registration Form </h2>
+
+<form [formGroup]="builtInForm" (ngSubmit)="submitBuiltInForm()">
+
+  <input type="text" formControlName="firstName" placeholder="First Name">
+  <p *ngIf="builtInForm.get('firstName')?.invalid && builtInForm.get('firstName')?.touched">
+    First Name is required
+  </p>
+
+  <input type="text" formControlName="lastName" placeholder="Last Name">
+  <p *ngIf="builtInForm.get('lastName')?.invalid && builtInForm.get('lastName')?.touched">
+    Last Name is required
+  </p>
+
+  <input type="email" formControlName="email" placeholder="Email">
+  <p *ngIf="builtInForm.get('email')?.errors?.['email']">
+    Invalid email format
+  </p>
+
+  <input type="password" formControlName="password" placeholder="Password">
+  <p *ngIf="builtInForm.get('password')?.errors?.['minlength']">
+    Password must be at least 6 characters
+  </p>
+
+  <input type="text" formControlName="address" placeholder="Address">
+  <input type="text" formControlName="city" placeholder="City">
+  <input type="text" formControlName="state" placeholder="State">
+
+  <input type="text" formControlName="contactNumber" placeholder="Contact Number">
+  <p *ngIf="builtInForm.get('contactNumber')?.errors?.['pattern']">
+    Contact number must be 10 digits
+  </p>
+
+  <button type="submit" [disabled]="builtInForm.invalid">
+    Submit
+  </button>
+
+</form>
